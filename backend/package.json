@@ -1,0 +1,9 @@
+{
+  "name": "crest-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "nodemon --watch src --ext ts --exec tsx src/server.ts", "build": "tsc -p tsconfig.json", "start": "node dist/server.js" },
+  "dependencies": { "@fastify/cors": "latest", "@fastify/rate-limit": "latest", "axios": "latest", "dotenv": "latest", "fastify": "latest", "mongoose": "latest" },
+  "devDependencies": { "@types/node": "latest", "nodemon": "latest", "tsx": "latest", "typescript": "latest" }
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Crest",
+    "slug": "crest-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crest.trends"
+    },
+    "android": {
+      "package": "com.crest.trends"
+    }
+  }
+}
