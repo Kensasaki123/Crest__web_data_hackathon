@@ -1,7 +1,6 @@
-import { Platform } from 'react-native';
 import type { ApiError, SearchResponse, Window } from '../../backend/src/types/api';
 
-const API_URL = (process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:3001' : 'http://localhost:3001')).replace(/\/$/, '');
+const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://crest-web-data-hackathon.onrender.com').replace(/\/$/, '');
 
 export async function searchKeyword(keyword: string, window: Window, refresh = false): Promise<SearchResponse> {
   const params = new URLSearchParams({ keyword, window, ...(refresh ? { refresh: 'true' } : {}) });
