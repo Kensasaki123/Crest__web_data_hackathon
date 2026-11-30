@@ -193,5 +193,5 @@ The backend replaces `backend/responses.json` for each search. Live calls save t
 ## 9. Security notes
 
 - The API key lives only in `backend/.env` and only the backend reads it. It never reaches the browser.
-- CORS allows only the configured frontend origin.
+- CORS permits the public browser client by default (`FRONTEND_ORIGIN=*`); deployments can restrict it to one or more comma-separated origins. CORS is a browser policy, not API authentication.
 - Rate limiting is on, because there is no login and each uncached search spends credits.

@@ -7,7 +7,8 @@ import { logError } from './utils/redact.js';
 
 export async function buildApp() {
   const app = Fastify({ logger: true, bodyLimit: 1024 * 1024 });
-  await app.register(cors, { origin: env.frontendOrigin });
+  const corsOrigin = env.frontendOrigins.includes('*') ? '*' : env.frontendOrigins;
+  await app.register(cors, { origin: corsOrigin });
   await app.register(rateLimit, { max: 20, timeWindow: '1 minute' });
   app.get('/api/health', async () => ({ status: 'ok' }));
   await app.register(searchRoutes);

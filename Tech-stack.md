@@ -37,7 +37,7 @@ Graph blending: give each area a semi-transparent fill and `mix-blend-mode: scre
 | Validation | Fastify built-in JSON schema on the query string | PROPOSED |
 | Logging | Fastify's built-in logger (pino) plus explicit full-error logging | PROPOSED |
 | HTTP client for Scrapingdog | axios (easy access to upstream status and body for logging) | PROPOSED |
-| CORS | `@fastify/cors`, allow only the frontend origin from env | PROPOSED |
+| CORS | `@fastify/cors`, public origin by default; optional comma-separated origin allowlist through `FRONTEND_ORIGIN` | IMPLEMENTED |
 | Rate limit | `@fastify/rate-limit` | PROPOSED |
 | Dev runner | `tsx` | PROPOSED |
 | Tests | Vitest for the analytics functions | PROPOSED |
@@ -62,10 +62,10 @@ Graph blending: give each area a semi-transparent fill and `mix-blend-mode: scre
 MONGODB_URI=
 SCRAPINGDOG_API_KEY=
 PORT=
-FRONTEND_ORIGIN=
+FRONTEND_ORIGIN=*
 ```
 
-`MONGODB_URI` and `SCRAPINGDOG_API_KEY` are required. The YouTube Video API uses the existing Scrapingdog key. `PORT` and `FRONTEND_ORIGIN` have local defaults. Commit a `backend/.env.example` with the names and empty values.
+`MONGODB_URI` and `SCRAPINGDOG_API_KEY` are required. The YouTube Video API uses the existing Scrapingdog key. `PORT` has a local default. `FRONTEND_ORIGIN` defaults to `*` for the public cross-platform client and can be set to a comma-separated origin allowlist. Commit a `backend/.env.example` with the names and empty values.
 
 ## Repo conventions
 
