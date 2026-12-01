@@ -1,6 +1,6 @@
 import type { ApiError, SearchResponse, Window } from '../../../backend/src/types/api';
 
-const API_URL = (import.meta.env.VITE_API_URL ?? 'https://crest-web-data-hackathon.onrender.com').replace(/\/$/, '');
+const API_URL = 'https://crest-web-data-hackathon.onrender.com'
 
 export async function searchKeyword(keyword: string, window: Window, refresh = false): Promise<SearchResponse> {
   const query = new URLSearchParams({ keyword, window, ...(refresh ? { refresh: 'true' } : {}) });
